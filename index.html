@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday 🎉</title>
+
+<style>
+@keyframes float {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: Arial;
+  background: #ff9a9e;
+  color: white;
+}
+
+h1 { display: none; font-size: 4rem; }
+#countdown { font-size: 3rem; }
+button { font-size: 1.5rem; padding: 10px 20px;
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+    body {
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  z-index: 999;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+.emoji {
+  position: absolute;
+  bottom: 0;
+  font-size: 2rem;
+  z-index: 999;
+  animation: floatUp 4s linear forwards;
+ }
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+  }
+}
+ }
+</style>
+</head>
+
+<body>
+<div class="ribbon" style="left:10%"></div>
+<div class="ribbon" style="left:30%"></div>
+<div class="ribbon" style="left:50%"></div>
+<div class="ribbon" style="left:70%"></div>
+<div class="ribbon" style="left:90%"></div>
+
+<button id="start">▶ Start</button>
+<div id="countdown">3</div>
+<h1 id="msg">🎉 Happy Birthday Baby,
+    I love you so much! 🎂</h1>
+
+<audio id="music">
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const start = document.getElementById("start");
+const music = document.getElementById("music");
+const msg = document.getElementById("msg");
+const countdown = document.getElementById("countdown");
+
+start.onclick = () => {
+  start.style.display = "none";
+  let c = 3;
+  countdown.textContent = c;
+
+  const timer = setInterval(() => {
+    c--;
+    countdown.textContent = c;
+
+    if (c === 0) {
+      clearInterval(timer);
+      countdown.style.display = "none";
+      msg.style.display = "block";
+
+      // 🔊 play music
+      music.play();
+
+      // 🎉 celebrations
+      startConfetti();
+      floatingEmojis();
+    }
+  }, 1000);
+};
+
+// 🎊 CONFETTI FUNCTION
+function startConfetti() {
+  for (let i = 0; i < 200; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.backgroundColor =
+      `hsl(${Math.random() * 360}, 100%, 50%)`;
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+function floatingEmojis() {
+  const emojis = ["🎉","🎊","🎈","🥳","✨"];
+  for (let i = 0; i < 40; i++) {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(e);
+
+    setTimeout(() => e.remove(), 4000);
+  }
+}
+
+
+// 🎈 FLOATING EMOJIS FUNCTION
+function floatingEmojis() {
+  const emojis = ["🎉","🎈","🎊","🥳","✨"];
+  for (let i = 0; i < 40; i++) {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.position = "absolute";
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.bottom = "0";
+    e.style.fontSize = "2rem";
+    e.style.animation = "floatUp 4s linear infinite";
+    document.body.appendChild(e);
+
+    setTimeout(() => e.remove(), 4000);
+  }
+}
+</script>
+
+
+
+</body>
+</html>
